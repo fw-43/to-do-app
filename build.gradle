@@ -1,0 +1,38 @@
+buildscript {
+  ext {
+    spotless_version = '8.6.0'
+    spring_boot_version = '4.1.4'
+  }
+}
+
+plugins {
+  id 'com.diffplug.spotless' version "${spotless_version}"
+  id 'java'
+  id 'org.springframework.boot' version "${spring_boot_version}"
+}
+
+group = 'com.fw.todoapp'
+version = '0.0.1'
+
+java {
+  sourceCompatibility = JavaVersion.VERSION_21
+  targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+  mavenCentral()
+}
+
+spotless {
+  java {
+    googleJavaFormat()
+  }
+}
+
+dependencies {
+  implementation "org.springframework.boot:spring-boot-starter-webmvc:${spring_boot_version}"
+}
+
+test {
+  useJUnitPlatform()
+}
