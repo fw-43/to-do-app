@@ -1,3 +1,5 @@
+import org.springframework.boot.gradle.plugin.SpringBootPlugin
+
 buildscript {
   ext {
     spotless_version = '8.6.0'
@@ -30,6 +32,7 @@ spotless {
 }
 
 dependencies {
+  implementation platform(SpringBootPlugin.BOM_COORDINATES)
   implementation "org.springframework.boot:spring-boot-starter-webmvc:${spring_boot_version}"
 }
 
