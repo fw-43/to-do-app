@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  profiles:
+    active: prod
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none    # [create | create-drop | update | validate | none]
+    show-sql: false
+    properties:
+      hibernate:
+        column_ordering_strategy: legacy
+        jdbc:
+          time_zone: UTC
