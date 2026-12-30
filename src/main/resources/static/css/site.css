@@ -96,3 +96,13 @@ tr:hover {
   box-sizing: border-box;
   width: 100%;
 }
+
+/**********************************************************/
+
+body,
+input,
+button,
+select,
+textarea {
+  font-family: "Roboto Mono", monospace;
+}
