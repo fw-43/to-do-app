@@ -6,17 +6,19 @@
 }
 
 .my-blue-action-button {
-  background-color: darkblue;
-  color: whitesmoke;
+  background-color:cornflowerblue;
 }
 
 .my-green-action-button {
-  background-color: chartreuse;
+  background-color:lightgreen;
 }
 
 .my-red-action-button {
-  background-color: red;
-  color: whitesmoke;
+  background-color:lightcoral;
+}
+
+.my-grey-action-button {
+  background-color:antiquewhite;
 }
 
 /**********************************************************/

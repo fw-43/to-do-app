@@ -24,6 +24,7 @@ public class MapperUtil {
     } else {
       toDoListDTO.setTask(toDo.getTask());
     }
+    toDoListDTO.setPriority(toDo.getPriority());
     return toDoListDTO;
   }
 

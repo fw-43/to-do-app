@@ -9,6 +9,7 @@ public class ToDoListDTO {
   private String finishedAt;
   private String tag;
   private String task;
+  private Integer priority;
 
   public UUID getId() {
     return id;
@@ -48,5 +49,13 @@ public class ToDoListDTO {
 
   public void setTask(String task) {
     this.task = task;
+  }
+
+  public Integer getPriority() {
+    return priority;
+  }
+
+  public void setPriority(Integer priority) {
+    this.priority = priority;
   }
 }

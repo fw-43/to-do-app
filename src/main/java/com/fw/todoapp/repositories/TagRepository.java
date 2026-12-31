@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface TagRepository extends JpaRepository<Tag, UUID> {
 
-  @Query(value = "select * from tag where label = ?1", nativeQuery = true)
+  @Query(value = "SELECT t FROM Tag t WHERE t.label = ?1")
   Optional<Tag> findOneByLabel(String label);
 
   List<Tag> findAllByOrderByLabelAsc();

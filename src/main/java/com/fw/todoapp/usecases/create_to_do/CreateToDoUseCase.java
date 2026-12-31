@@ -33,6 +33,7 @@ public class CreateToDoUseCase {
     toDo.setUpdatedBy(SYSTEM);
     toDo.setTag(optTag.get());
     toDo.setTask(request.task());
+    toDo.setPriority(request.priority());
     toDoRepository.save(toDo);
     return ResponseEntity.ok(OK);
   }

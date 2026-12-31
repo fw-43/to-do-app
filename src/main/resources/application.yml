@@ -13,7 +13,7 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: create    # [create | create-drop | update | validate | none]
+      ddl-auto: none    # [create | create-drop | update | validate | none]
     show-sql: true
     properties:
       hibernate:

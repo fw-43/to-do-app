@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -33,6 +35,11 @@ public class ToDo extends BaseEntity {
   @NotBlank(message = "task must not be blank")
   private String task;
 
+  @Column(name = "priority", nullable = false)
+  @Min(1)
+  @Max(99)
+  private Integer priority;
+
   public ZonedDateTime getFinishedAt() {
     return finishedAt;
   }
@@ -55,5 +62,13 @@ public class ToDo extends BaseEntity {
 
   public void setTask(String task) {
     this.task = task;
+  }
+
+  public Integer getPriority() {
+    return priority;
+  }
+
+  public void setPriority(Integer priority) {
+    this.priority = priority;
   }
 }

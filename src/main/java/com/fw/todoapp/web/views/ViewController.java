@@ -29,7 +29,7 @@ public class ViewController {
   @GetMapping
   public String index(Model model) {
     List<ToDoListDTO> toDoListDTOs =
-        toDoRepository.findAllByOrderByCreatedAtAsc().stream()
+        toDoRepository.findAll().stream()
             .map(t -> mapperUtil.mapEntityToListDTO(t))
             .collect(Collectors.toList());
     model.addAttribute("todos", toDoListDTOs);

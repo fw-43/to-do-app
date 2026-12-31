@@ -32,23 +32,27 @@
           <div class="col-md-12">
             <table>
               <thead>
-                <th>Created At</th>
-                <th>Finished At</th>
+                <th>Priority</th>
                 <th>Tag</th>
                 <th>Task</th>
+                <th>Created At</th>
+                <th>Finished At</th>
                 <th>Actions</th>
               </thead>
               <tbody>
                 <tr th:each="todo : ${todos}">
                   <td id="todo-id" th:text="${todo.getId()}" style="display: none"></td>
-                  <td th:text="${todo.getCreatedAt()}"></td>
-                  <td th:text="${todo.getFinishedAt()}"></td>
+                  <td th:text="${todo.getPriority()}"></td>
                   <td th:text="${todo.getTag()}"></td>
                   <td th:text="${todo.getTask()}"></td>
+                  <td th:text="${todo.getCreatedAt()}"></td>
+                  <td th:text="${todo.getFinishedAt()}"></td>
                   <td>
                     <button class="my-blue-action-button" th:attr="onclick=|viewToDo()|"><i class="fa fa-pencil-square-o"></i></button>
                     <button class="my-green-action-button" th:attr="onclick=|finishToDo()|"><i class="fa fa-check-square-o"></i></button>
                     <button class="my-red-action-button" th:attr="onclick=|deleteToDo()|"><i class="fa fa-trash"></i></button>
+                    <button class="my-grey-action-button"><i class="fa fa-arrow-up"></i></button>
+                    <button class="my-grey-action-button"><i class="fa fa-arrow-down"></i></button>
                   </td>
                 </tr>
               </tbody>
@@ -56,7 +60,7 @@
           </div>
         </div>
       </main>
-      <!-- my-modal-to-do -->
+      <!-- my-modal-to-do-create -->
       <div id="my-modal-to-do" class="my-modal">
         <div class="my-modal-content">
           <div class="my-modal-header">
@@ -74,6 +78,10 @@
               <label><b>Task</b></label><br>
               <button th:attr="onclick=|addEmoji('my-textarea')|">&#9989;</button>
               <textarea id="my-textarea" class="my-textarea" placeholder="Put some details regarding the task..." maxlength="1000" cols="50" rows="10"></textarea>
+            </p>
+            <p>
+              <label><b>Priority</b></label><br>
+              <input id="my-priority" class="w-100" type="number" placeholder="Enter priority..." />
             </p>
             <p id="create-todo-error" class="create-todo-error"></p>
             <div class="row">
@@ -193,11 +201,12 @@
   function createNewToDo() {
     var _tagId = $("#my-tag-dropdown").val();
     var _task = $("#my-textarea").val();
+    var _priority = $("#my-priority").val();
     $.ajax({
       type: "POST",
       url: "/todo/create",
       headers: null,
-      data: JSON.stringify({tagId: _tagId, task: _task}),
+      data: JSON.stringify({tagId: _tagId, task: _task, priority: _priority}),
       contentType: "application/json; charset=utf-8",
       success: function(response, status, xhr) {
         if(xhr.status == 200) {
