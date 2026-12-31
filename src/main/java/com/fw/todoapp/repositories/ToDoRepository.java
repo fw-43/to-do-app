@@ -14,6 +14,7 @@ public interface ToDoRepository extends JpaRepository<ToDo, UUID> {
       SELECT td
       FROM ToDo td
       JOIN FETCH td.tag
+      WHERE td.deletedAt IS NULL
       ORDER BY
         CASE WHEN td.finishedAt IS NULL THEN 0 ELSE 1 END,
         td.priority,
