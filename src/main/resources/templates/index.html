@@ -51,8 +51,8 @@
                     <button class="my-blue-action-button" th:attr="onclick=|viewToDo()|"><i class="fa fa-pencil-square-o"></i></button>
                     <button class="my-green-action-button" th:attr="onclick=|finishToDo()|"><i class="fa fa-check-square-o"></i></button>
                     <button class="my-red-action-button" th:attr="onclick=|deleteToDo()|"><i class="fa fa-trash"></i></button>
-                    <button class="my-grey-action-button"><i class="fa fa-arrow-up"></i></button>
-                    <button class="my-grey-action-button"><i class="fa fa-arrow-down"></i></button>
+                    <button class="my-grey-action-button" th:attr="onclick=|increaseToDoPriority()|"><i class="fa fa-arrow-up"></i></button>
+                    <button class="my-grey-action-button" th:attr="onclick=|decreaseToDoPriority()|"><i class="fa fa-arrow-down"></i></button>
                   </td>
                 </tr>
               </tbody>
@@ -309,5 +309,45 @@
         }
       });
     }
+  }
+
+  function increaseToDoPriority() {
+    var _toDoId = $("table > tbody > tr:hover").find("td#todo-id").text();
+    $.ajax({
+      type: "PATCH",
+      url: "/todo/prio-up",
+      headers: null,
+      data: JSON.stringify({toDoId: _toDoId}),
+      contentType: "application/json; charset=utf-8",
+      success: function(response, status, xhr) {
+        if(xhr.status == 200) {
+          window.location = "/";
+        }
+      },
+      error: function(xhr) {
+        var json = JSON.parse(xhr.responseText);
+        alert(json.message);
+      }
+    });
+  }
+
+  function decreaseToDoPriority() {
+    var _toDoId = $("table > tbody > tr:hover").find("td#todo-id").text();
+    $.ajax({
+      type: "PATCH",
+      url: "/todo/prio-down",
+      headers: null,
+      data: JSON.stringify({toDoId: _toDoId}),
+      contentType: "application/json; charset=utf-8",
+      success: function(response, status, xhr) {
+        if(xhr.status == 200) {
+          window.location = "/";
+        }
+      },
+      error: function(xhr) {
+        var json = JSON.parse(xhr.responseText);
+        alert(json.message);
+      }
+    });
   }
 </script>
