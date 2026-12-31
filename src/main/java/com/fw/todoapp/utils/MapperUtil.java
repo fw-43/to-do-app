@@ -1,9 +1,11 @@
 package com.fw.todoapp.utils;
 
+import static com.fw.todoapp.constants.SystemConstants.DATE_TIME_FORMATTER;
+import static com.fw.todoapp.constants.SystemConstants.ZONE_JAKARTA;
+
 import com.fw.todoapp.domain.dtos.ToDoDetailDTO;
 import com.fw.todoapp.domain.dtos.ToDoListDTO;
 import com.fw.todoapp.domain.entities.ToDo;
-import java.time.format.DateTimeFormatter;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -13,10 +15,10 @@ public class MapperUtil {
     ToDoListDTO toDoListDTO = new ToDoListDTO();
     toDoListDTO.setId(toDo.getId());
     toDoListDTO.setCreatedAt(
-        toDo.getCreatedAt().format(DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm z")));
+        toDo.getCreatedAt().withZoneSameInstant(ZONE_JAKARTA).format(DATE_TIME_FORMATTER));
     if (toDo.getFinishedAt() != null) {
       toDoListDTO.setFinishedAt(
-          toDo.getFinishedAt().format(DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm z")));
+          toDo.getFinishedAt().withZoneSameInstant(ZONE_JAKARTA).format(DATE_TIME_FORMATTER));
     }
     toDoListDTO.setTag(toDo.getTag().getLabel());
     if (toDo.getTask().length() > 50) {
