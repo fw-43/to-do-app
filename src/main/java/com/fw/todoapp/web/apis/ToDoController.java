@@ -1,17 +1,14 @@
 package com.fw.todoapp.web.apis;
 
-import com.fw.todoapp.domain.dtos.ToDoDetailDTO;
-import com.fw.todoapp.domain.entities.Tag;
-import com.fw.todoapp.domain.entities.ToDo;
-import com.fw.todoapp.repositories.TagRepository;
-import com.fw.todoapp.repositories.ToDoRepository;
-import com.fw.todoapp.utils.MapperUtil;
-import com.fw.todoapp.web.requests.CreateToDoRequest;
-import com.fw.todoapp.web.requests.FinishToDoRequest;
-import com.fw.todoapp.web.requests.UpdateToDoRequest;
+import com.fw.todoapp.usecases.create_to_do.CreateToDoRequest;
+import com.fw.todoapp.usecases.create_to_do.CreateToDoUseCase;
+import com.fw.todoapp.usecases.delete_to_do.DeleteToDoUseCase;
+import com.fw.todoapp.usecases.finish_to_do.FinishToDoRequest;
+import com.fw.todoapp.usecases.finish_to_do.FinishToDoUseCase;
+import com.fw.todoapp.usecases.get_to_do_detail.GetToDoDetailUseCase;
+import com.fw.todoapp.usecases.update_to_do.UpdateToDoRequest;
+import com.fw.todoapp.usecases.update_to_do.UpdateToDoUseCase;
 import jakarta.validation.Valid;
-import java.time.ZonedDateTime;
-import java.util.Optional;
 import java.util.UUID;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,15 +24,23 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/todo")
 public class ToDoController {
 
-  private final MapperUtil mapperUtil;
-  private final TagRepository tagRepository;
-  private final ToDoRepository toDoRepository;
+  private final CreateToDoUseCase createToDoUseCase;
+  private final FinishToDoUseCase finishToDoUseCase;
+  private final UpdateToDoUseCase updateToDoUseCase;
+  private final GetToDoDetailUseCase getToDoDetailUseCase;
+  private final DeleteToDoUseCase deleteToDoUseCase;
 
   public ToDoController(
-      MapperUtil mapperUtil, TagRepository tagRepository, ToDoRepository toDoRepository) {
-    this.mapperUtil = mapperUtil;
-    this.tagRepository = tagRepository;
-    this.toDoRepository = toDoRepository;
+      CreateToDoUseCase createToDoUseCase,
+      FinishToDoUseCase finishToDoUseCase,
+      UpdateToDoUseCase updateToDoUseCase,
+      GetToDoDetailUseCase getToDoDetailUseCase,
+      DeleteToDoUseCase deleteToDoUseCase) {
+    this.createToDoUseCase = createToDoUseCase;
+    this.finishToDoUseCase = finishToDoUseCase;
+    this.updateToDoUseCase = updateToDoUseCase;
+    this.getToDoDetailUseCase = getToDoDetailUseCase;
+    this.deleteToDoUseCase = deleteToDoUseCase;
   }
 
   /**
@@ -44,18 +49,7 @@ public class ToDoController {
    */
   @PostMapping("/create")
   public ResponseEntity<?> createToDo(@RequestBody @Valid CreateToDoRequest request) {
-    Optional<Tag> optTag = tagRepository.findById(request.getTagId());
-    if (!optTag.isPresent()) {
-      throw new IllegalArgumentException(
-          String.format("Tag with id %s not exists", request.getTagId()));
-    }
-    ToDo toDo = new ToDo();
-    toDo.setCreatedBy("system");
-    toDo.setUpdatedBy("system");
-    toDo.setTag(optTag.get());
-    toDo.setTask(request.getTask());
-    toDoRepository.save(toDo);
-    return ResponseEntity.ok("OK");
+    return createToDoUseCase.execute(request);
   }
 
   /**
@@ -64,31 +58,12 @@ public class ToDoController {
    */
   @GetMapping("/view")
   public ResponseEntity<?> viewToDo(@RequestParam UUID id) {
-    Optional<ToDo> optToDo = toDoRepository.findById(id);
-    if (!optToDo.isPresent()) {
-      throw new IllegalArgumentException(String.format("ToDo with id %s not exists", id));
-    }
-    ToDoDetailDTO toDoDetailDTO = mapperUtil.mapEntityToDetailDTO(optToDo.get());
-    return ResponseEntity.ok(toDoDetailDTO);
+    return getToDoDetailUseCase.execute(id);
   }
 
   @PatchMapping("/update")
   public ResponseEntity<?> updateToDo(@RequestBody @Valid UpdateToDoRequest request) {
-    Optional<ToDo> optToDo = toDoRepository.findById(request.getToDoId());
-    if (!optToDo.isPresent()) {
-      throw new IllegalArgumentException(
-          String.format("ToDo with id %s not exists", request.getToDoId()));
-    }
-    Optional<Tag> optTag = tagRepository.findById(request.getTagId());
-    if (!optTag.isPresent()) {
-      throw new IllegalArgumentException(
-          String.format("Tag with id %s not exists", request.getTagId()));
-    }
-    ToDo toDo = optToDo.get();
-    toDo.setTag(optTag.get());
-    toDo.setTask(request.getTask());
-    toDoRepository.save(toDo);
-    return ResponseEntity.ok("OK");
+    return updateToDoUseCase.execute(request);
   }
 
   /**
@@ -97,15 +72,7 @@ public class ToDoController {
    */
   @PatchMapping("/finish")
   public ResponseEntity<?> finishToDo(@RequestBody @Valid FinishToDoRequest request) {
-    Optional<ToDo> optToDo = toDoRepository.findById(request.getToDoId());
-    if (!optToDo.isPresent()) {
-      throw new IllegalArgumentException(
-          String.format("ToDo with id %s not exists", request.getToDoId()));
-    }
-    ToDo toDo = optToDo.get();
-    toDo.setFinishedAt(ZonedDateTime.now());
-    toDoRepository.save(toDo);
-    return ResponseEntity.ok("OK");
+    return finishToDoUseCase.execute(request);
   }
 
   /**
@@ -114,12 +81,6 @@ public class ToDoController {
    */
   @DeleteMapping("/delete")
   public ResponseEntity<?> deleteToDo(@RequestBody @Valid FinishToDoRequest request) {
-    Optional<ToDo> optToDo = toDoRepository.findById(request.getToDoId());
-    if (!optToDo.isPresent()) {
-      throw new IllegalArgumentException(
-          String.format("ToDo with id %s not exists", request.getToDoId()));
-    }
-    toDoRepository.deleteById(optToDo.get().getId());
-    return ResponseEntity.ok("OK");
+    return deleteToDoUseCase.execute(request);
   }
 }
