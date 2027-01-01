@@ -14,7 +14,7 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: none    # [create | create-drop | update | validate | none]
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         column_ordering_strategy: legacy
