@@ -29,9 +29,13 @@ public class ViewController {
   @GetMapping
   public String index(Model model) {
     List<ToDoListDTO> toDoListDTOs =
-        toDoRepository.findAll().stream()
+        toDoRepository.findAllUnfinished().stream()
             .map(t -> mapperUtil.mapEntityToListDTO(t))
             .collect(Collectors.toList());
+    toDoListDTOs.addAll(
+        toDoRepository.findAllFinished().stream()
+            .map(t -> mapperUtil.mapEntityToListDTO(t))
+            .collect(Collectors.toList()));
     model.addAttribute("todos", toDoListDTOs);
     model.addAttribute("tags", tagRepository.findAllByOrderByLabelAsc());
     return "index";

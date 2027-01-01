@@ -11,16 +11,29 @@ public interface ToDoRepository extends JpaRepository<ToDo, UUID> {
   @Query(
       value =
           """
-      SELECT td
-      FROM ToDo td
-      JOIN FETCH td.tag
-      WHERE td.deletedAt IS NULL
-      ORDER BY
-        CASE WHEN td.finishedAt IS NULL THEN 0 ELSE 1 END,
-        CASE WHEN td.finishedAt IS NULL THEN td.priority END,
-        CASE WHEN td.finishedAt IS NOT NULL THEN td.tag.label END,
-        td.priority,
-        td.createdAt
-      """)
-  List<ToDo> findAll();
+    SELECT td
+    FROM ToDo td
+    JOIN FETCH td.tag
+    WHERE td.deletedAt IS NULL
+    AND td.finishedAt IS NULL
+    ORDER BY
+      td.priority,
+      td.tag.label,
+      td.createdAt
+    """)
+  List<ToDo> findAllUnfinished();
+
+  @Query(
+      value =
+          """
+    SELECT td
+    FROM ToDo td
+    JOIN FETCH td.tag
+    WHERE td.deletedAt IS NULL
+    AND td.finishedAt IS NOT NULL
+    ORDER BY
+      td.tag.label,
+      td.finishedAt
+    """)
+  List<ToDo> findAllFinished();
 }
