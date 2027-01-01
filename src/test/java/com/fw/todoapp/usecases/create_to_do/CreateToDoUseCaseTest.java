@@ -66,7 +66,7 @@ public class CreateToDoUseCaseTest {
   }
 
   @Test
-  void propagatesExceptionWhenSaveFails() {
+  void whenSaveFails_thenPropagatesException() {
     when(tagRepository.findById(TAG_ID)).thenReturn(Optional.of(new Tag()));
     when(toDoRepository.save(any(ToDo.class)))
         .thenThrow(new DataIntegrityViolationException("save failed"));
