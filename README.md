@@ -19,6 +19,7 @@ A Spring Boot application for managing to-dos, organised by tag and priority.
 - Gradle 9.2.1 (wrapper, Groovy DSL)
 - Spotless 8.6.0
 - JUnit 5
+- GNU Make 4.3
 
 ## 3. Run on Local
 ```bash
