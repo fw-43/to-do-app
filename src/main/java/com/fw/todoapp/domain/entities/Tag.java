@@ -11,7 +11,7 @@ import jakarta.validation.constraints.Size;
 @Entity
 public class Tag extends BaseEntity {
 
-  @Column(name = "label", nullable = false)
+  @Column(name = "label", unique = true, nullable = false)
   @Size(min = 3, max = 100, message = "tag label must be between 3-100 characters long")
   @NotNull(message = "tag label must not be null")
   @NotBlank(message = "tag label must not be blank")
